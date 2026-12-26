@@ -2,6 +2,7 @@
 // app reads only the GeoParquet row groups and PMTiles it needs). The build does not copy packs.
 import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import { defineConfig, searchForWorkspaceRoot, type Plugin } from "vite";
+import { buildAreaPlugin } from "./scripts/build-area.ts";
 
 // Full core pack if built on this machine (pipeline/run.py core), else the small sample pack shipped in the repo (B8).
 const PACK = ["v2026.Q4-core", "v2026.Q4-sample"].find((v) => existsSync(`data/packs/vn-hcm/${v}/manifest.json`)) ?? "v2026.Q4-core";
@@ -35,7 +36,7 @@ const packIndexPlugin: Plugin = {
 
 export default defineConfig(({ command }) => ({
   root: "app",
-  plugins: [packIndexPlugin],
+  plugins: [packIndexPlugin, buildAreaPlugin],
   define: { __DEFAULT_PACK__: JSON.stringify(`/packs/vn-hcm/${PACK}`) },
   publicDir: command === "serve" ? "../data" : false,
   // IANDM_PORT: a second checkout (git worktree) on another port; its node_modules may be a link to the main checkout,
@@ -43,6 +44,7 @@ export default defineConfig(({ command }) => ({
   server: {
     port: Number(process.env.IANDM_PORT ?? 5178),
     strictPort: true,
+    watch: { ignored: ["**/data/work/**"] }, // files of a running build: locked while they are written
     fs: { allow: [searchForWorkspaceRoot(process.cwd()), realpathSync("node_modules")] },
   },
   // Pre-bundle cache per checkout (default node_modules/.vite is shared when node_modules is linked between worktrees,
