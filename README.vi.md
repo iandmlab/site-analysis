@@ -25,8 +25,10 @@ Cho Windows 10 hoặc 11 (64-bit), máy bàn hoặc laptop. Không phải cài g
 
 **Windows có thể cảnh báo về `Start.bat`**, vì đây là tệp lệnh tải từ Internet và không có chữ ký số. Chữ hiện ra tuỳ phiên bản Windows:
 - *Windows protected your PC*: bấm **More info**, rồi **Run anyway**.
-- *Open File - Security Warning* (không xác minh được nhà phát hành): bấm **Run**.
+- *Open File - Security Warning* (không xác minh được nhà phát hành): bấm **Run**. Bảng này có thể hiện lại mỗi lần mở app.
 - Không có cách nào cho chạy (một số máy cơ quan, hoặc Smart App Control của Windows 11): dùng [cách gõ lệnh](#cài-đặt-từng-bước-bằng-cửa-sổ-lệnh) bên dưới.
+
+**Windows Firewall có thể hỏi về Node.js** khi app mở lần đầu (*Do you want to allow public and private networks to access this app?*, *Node.js JavaScript Runtime*): bấm **Cancel**. App chỉ nói chuyện với chính máy bạn và vẫn chạy như thường.
 
 Muốn xem trước file làm gì: chuột phải → *Edit*. Node.js nằm trong `runtime`, thư viện nằm trong `node_modules`, đều ở trong thư mục app (khoảng 250 MB, thêm khoảng 500 MB cho Python khi bạn [dựng một vùng](#dựng-dữ-liệu-cho-vùng-khác)). Muốn gỡ thì xoá thư mục; npm và DuckDB còn để lại bộ nhớ đệm tải về trong hồ sơ người dùng.
 

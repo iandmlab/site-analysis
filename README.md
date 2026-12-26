@@ -25,8 +25,10 @@ For Windows 10 or 11 (64-bit), on a desktop or laptop. Nothing to install first,
 
 **Windows may warn you about `Start.bat`**, because it is a script downloaded from the Internet and is not signed. The exact words depend on your version of Windows:
 - *Windows protected your PC*: click **More info**, then **Run anyway**.
-- *Open File - Security Warning* (the publisher could not be verified): click **Run**.
+- *Open File - Security Warning* (the publisher could not be verified): click **Run**. It can come back every time you start the app.
 - No way to run it at all (some office computers, or Smart App Control in Windows 11): use the [terminal way](#step-by-step-install-with-a-terminal) below.
+
+**Windows Firewall may ask about Node.js** when the app first starts (*Do you want to allow public and private networks to access this app?*, *Node.js JavaScript Runtime*): click **Cancel**. The app only talks to your own computer and works the same.
 
 You can read what the file does first: right-click it → *Edit*. It keeps Node.js in `runtime` and the libraries in `node_modules`, both inside the app folder (about 250 MB, plus about 500 MB for Python once you [build an area](#build-data-for-another-area)). To remove the app, delete the folder; npm and DuckDB also leave a download cache in your user profile.
 
