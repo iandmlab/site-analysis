@@ -249,6 +249,7 @@ async function openPack(p: PackRef) {
 /** Point outside every pack: ring where the user clicked, Analyse locked, the card with the build command. */
 function noData(lon: number, lat: number) {
   state.point = null; ndAt = [lon, lat]; ndAdd = false;
+  if (bs?.state !== "running") bsOff = true;
   marker.setLngLat([lon, lat]).addTo(map);
   drawRing(lon, lat);
   $("tag").hidden = true;
@@ -276,10 +277,70 @@ function paintNd() {
   $("nd-ol").hidden = !ok;
   $("nd-p").textContent = !ok ? W(ndAdd ? "nd_no_add" : "nd_no") : ndAdd ? F("nd_p_add", { m: BUILD_MIN }) : F("nd_p", { a: areas.filter((v, i) => areas.indexOf(v) === i).join(", "), m: BUILD_MIN });
   $("nd-tinh").hidden = !ndAdd;
+  paintBuild(ok);
   $("nd-cmd").textContent = `${PY} pipeline/run.py --tam ${lon.toFixed(3)},${lat.toFixed(3)}`;
   $("nd-cmd2").textContent = `${PY} pipeline/run.py --tinh "${W("nd_tinh_ph")}"`;
   $<HTMLAnchorElement>("nd-a").href = GUIDE_URL[state.lang];
 }
+// ---------- "Build this area" (dev server, scripts/build-area.ts); without it the card keeps the command ----------
+const BUILD_MIN_WIDE = "30–40"; // measured: docs/build-your-area.md (0.2° square, four cells)
+type Build = { supported: boolean; state: "idle" | "running" | "done" | "failed"; step?: string; pct: number; detail: string; seconds: number;
+  lon?: number; lat?: number; o?: number; pack?: string; error?: string };
+const STEPS = ["tools", "data", "heights", "layers", "pack"];
+const askBuild = () => fetch("/build/status").then((r) => (r.ok ? (r.json() as Promise<Build>) : null)).catch(() => null);
+let bs: Build | null = await askBuild();
+let bsOff = bs?.state === "done"; // a finished build is shown once, a failed one until the next click elsewhere
+let buildO = 0.1; // size to build: one 0.1° cell, or 0.2° = four cells
+function paintBuild(ok: boolean) {
+  const run = bs?.state === "running", end = !bsOff && (bs?.state === "done" || bs?.state === "failed"), on = !!bs?.supported && (ok || run || end);
+  $("nb").hidden = !on;
+  if (!on) return;
+  $("nd-ol").hidden = true;
+  $("nb-size").hidden = $("nb-what").hidden = run || end; $("nb-go").hidden = run; $("nb-run").hidden = !run; $("nb-note").hidden = !run && !end;
+  $("nb-go").textContent = W(!end ? "nb_go" : bs!.state === "done" ? "nb_open" : "nb_again");
+  if (!run && !end) {
+    const wide = buildO === 0.2;
+    for (const [id, on] of [["nb-o1", !wide], ["nb-o2", wide]] as const) { $(id).classList.toggle("on", on); $(id).setAttribute("aria-pressed", String(on)); }
+    $("nd-p").textContent = ndAdd ? W("nb_p_add") : F("nb_p", { a: [...new Set(AREAS.map(areaName))].join(", ") });
+    $("nb-what").textContent = F(wide ? "nb_wide" : "nb_one", { m: wide ? BUILD_MIN_WIDE : BUILD_MIN });
+    return;
+  }
+  $("nd-tt").textContent = W(run ? "nb_t_run" : bs!.state === "done" ? "nb_t_done" : "nb_t_fail");
+  $("nd-p").textContent = bs!.state === "failed" ? bs!.error ?? "" : ll(bs!.lat!, bs!.lon!);
+  $("nb-note").textContent = run ? W("nb_once") : bs!.state === "failed" ? W("nb_kept") : "";
+  $("nb-bar").setAttribute("aria-valuenow", String(bs!.pct));
+  ($("nb-bar").firstElementChild as HTMLElement).style.width = `${bs!.pct}%`;
+  $("nb-pct").textContent = `${bs!.pct}%`;
+  $("nb-time").textContent = `${Math.floor(bs!.seconds / 60)}:${String(bs!.seconds % 60).padStart(2, "0")}`;
+  const k = STEPS.indexOf(bs!.step ?? "");
+  $("nb-st").innerHTML = STEPS.map((s, i) => `<li class="${i < k ? "ok" : i === k ? "on" : ""}">${W(`nb_${s}`)}${i === k && bs!.detail ? `<span class="mono">${esc(bs!.detail)}</span>` : ""}</li>`).join("");
+}
+async function watchBuild() {
+  if (!ndAdd) ndAt ??= [bs!.lon!, bs!.lat!]; // page opened during a build: the card is about that point
+  while (bs?.state === "running") {
+    if (!$("nd").hidden) paintNd();
+    await new Promise((r) => setTimeout(r, 1000));
+    bs = (await askBuild()) ?? bs;
+  }
+  if (bs?.state === "done" && !$("nd").hidden && document.body.dataset.st === "chon") return openBuilt();
+  $("nd").hidden = false; paintNd();
+  if (bs?.state === "done" && document.body.dataset.st !== "chon") say(W("nb_ready"), false, 8000);
+}
+/** Reload into the new pack (the list of areas is read when the page opens) with the dot where the user asked for it. */
+function openBuilt() {
+  sessionStorage.setItem("iandm.built", JSON.stringify([bs!.lon, bs!.lat]));
+  location.search = `?pack=${encodeURIComponent(bs!.pack!)}`;
+}
+for (const [id, o] of [["nb-o1", 0.1], ["nb-o2", 0.2]] as const) $(id).addEventListener("click", () => { buildO = o; paintNd(); });
+$("nb-go").addEventListener("click", async () => {
+  if (!bsOff && bs?.state === "done") return openBuilt();
+  const c = map.getCenter().wrap(), again = !bsOff && bs?.state === "failed";
+  const [lon, lat] = again ? [bs!.lon!, bs!.lat!] : ndAdd ? [c.lng, c.lat] : ndAt!;
+  const r = await fetch("/build/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lon, lat, o: again ? bs!.o : buildO }) }).catch(() => null);
+  if (!r || (!r.ok && r.status !== 409)) { say((await r?.json().catch(() => null))?.error ?? "No answer from the app", true); return; }
+  bs = await r.json(); bsOff = false;
+  void watchBuild();
+});
 $("nd-cp").addEventListener("click", () => navigator.clipboard?.writeText($("nd-cmd").textContent ?? "")
   .then(() => say(W("nd_copied")), () => say(W("nd_copy_err"), true)));
 $("nd-x").addEventListener("click", () => { $("nd").hidden = true; ndAdd = false; });
@@ -991,6 +1052,15 @@ if (params.get("p")) {
     mode = "dx";
     $("go").click();
   } catch (e: any) { console.error(e); setHint(() => F("err_link", { e: e.message ?? e }), true); }
+}
+
+// a build that is still running (or ended while the page was closed) and the area just built
+if (bs?.state === "running") { $("nd").hidden = false; void watchBuild(); }
+const built = sessionStorage.getItem("iandm.built");
+if (built) {
+  sessionStorage.removeItem("iandm.built");
+  const [lon, lat] = JSON.parse(built);
+  pick(lon, lat); map.jumpTo({ center: [lon, lat], zoom: 14.5 });
 }
 
 // dev hook for automated checks: window.__iandm.pick(lon, lat, r, name?) then click "go"
