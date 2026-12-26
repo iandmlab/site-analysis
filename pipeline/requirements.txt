@@ -1,11 +1,23 @@
-# Python 3.12 — only for building data packs (pipeline/). The app and the MCP server do not need Python.
+# Python 3.12, only for building data packs (pipeline/). The app and the MCP server do not need Python.
 # Install: py -3.12 -m pip install -r pipeline/requirements.txt   (macOS / Linux: python3.12 -m pip …)
-duckdb>=1.5        # with the spatial extension (downloaded by duckdb on first use)
-shapely>=2.0
-numpy>=2.0
-pyarrow>=20
-pyproj>=3.6
-rasterio>=1.4
-scipy>=1.14
-requests>=2.31
-pmtiles>=3.4
+# Exact versions: the set a full build ran with on 26 Dec 2026 (Windows, Python 3.12.10). Change them together, then build an area again.
+duckdb==2.0.1             # with the httpfs and spatial extensions (downloaded by duckdb on first use)
+shapely==2.2.0
+numpy==2.5.5
+pyarrow==27.0.0
+pyproj==3.8.0 ; sys_platform != "darwin"
+rasterio==1.5.2 ; sys_platform != "darwin"
+pyproj>=3.6 ; sys_platform == "darwin"       # these two versions need macOS 14 / 15: older Macs take the newest that fits
+rasterio>=1.4 ; sys_platform == "darwin"
+scipy==1.18.1
+requests==2.34.2
+pmtiles==3.8.2
+# needed by the libraries above
+affine==3.0.1
+attrs==26.1.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+idna==3.22
+pyparsing==3.3.4
+urllib3==2.8.1
