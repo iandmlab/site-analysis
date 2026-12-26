@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.4.0 — 2026-12-27
 
 On Windows the app now starts with a double-click and builds a new area with a button: no Node.js or Python to install, no commands to type. The terminal way stays the same on Windows, macOS and Linux. Packs and sheets are unchanged; no area needs rebuilding.
 
