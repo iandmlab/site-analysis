@@ -4,7 +4,7 @@
 
 Pick a site in **Ho Chi Minh City**, as a circle or a square → get a set of **site analysis diagrams** (buildings, height, roads, green, sun, shadow, wind, walking distance…), each stating its data source and confidence level, an **exploded layer diagram** you can export as vector SVG, and a **Rhino .3dm** massing model of the surroundings. Sketch your own massing and four sheets are recomputed with it. Everything runs **on your own computer**, from open data only.
 
-- **Today:** Ho Chi Minh City. The download includes a **sample area of 3 × 3 km around Ben Thanh Market**; any other area you build yourself with one command, in Vietnam or elsewhere in the northern hemisphere from 0.1° E to 109.5° E, see [docs/build-your-area.md](docs/build-your-area.md) (Python, about 10–15 minutes per 11 × 11 km cell).
+- **Today:** Ho Chi Minh City. The download includes a **sample area of 3 × 3 km around Ben Thanh Market**; any other area you build yourself with one button on Windows, or one command anywhere, in Vietnam or elsewhere in the northern hemisphere from 0.1° E to 109.5° E, see [docs/build-your-area.md](docs/build-your-area.md) (about 10–15 minutes per 11 × 11 km cell).
 - **Interface in English or Vietnamese**, light or dark, following your computer the first time.
 - **For:** the concept stage of architectural design. **Not a map, not a survey, not for permits.** Read [DISCLAIMER.md](DISCLAIMER.md) before use.
 - **AI is optional.** The app is complete on its own: you click, it draws. An AI assistant that supports MCP (Claude, Codex, Gemini…) can drive the same engine by chat, see [Use with AI](#use-with-ai-optional).
@@ -12,6 +12,23 @@ Pick a site in **Ho Chi Minh City**, as a circle or a square → get a set of **
 ![The workspace: sidebar of sheets, the sheet, its panel](docs/img/sheets-en.jpg)
 
 Made at I&M lab.
+
+## Start on Windows: a double-click
+
+For Windows 10 or 11 (64-bit), on a desktop or laptop. Nothing to install first, no commands to type, no administrator rights.
+
+1. On the GitHub page click **Code → Download ZIP**.
+2. Right-click the ZIP → **Extract All…** Opening the ZIP without extracting does not work. Keep the folder somewhere short, such as *Downloads* or `C:\site-analysis`: Windows cannot handle very long paths, and `Start.bat` says so if the folder is too deep.
+3. Open the extracted folder and double-click **`Start.bat`** (Windows may show it as *Start*). The first time it downloads Node.js and the app's libraries, about one to two minutes on a fast connection; after that it starts in a few seconds. Your browser opens by itself.
+
+**Keep the black window open** while you use the app; close it to stop. Next time, only the double-click.
+
+**Windows may warn you about `Start.bat`**, because it is a script downloaded from the Internet and is not signed. The exact words depend on your version of Windows:
+- *Windows protected your PC*: click **More info**, then **Run anyway**.
+- *Open File - Security Warning* (the publisher could not be verified): click **Run**.
+- No way to run it at all (some office computers, or Smart App Control in Windows 11): use the [terminal way](#step-by-step-install-with-a-terminal) below.
+
+You can read what the file does first: right-click it → *Edit*. It keeps Node.js in `runtime` and the libraries in `node_modules`, both inside the app folder (about 250 MB, plus about 500 MB for Python once you [build an area](#build-data-for-another-area)). To remove the app, delete the folder; npm and DuckDB also leave a download cache in your user profile.
 
 ## Quick start (if you already use Git and Node)
 
@@ -22,9 +39,9 @@ npm install
 npm run dev          # → open http://localhost:5178
 ```
 
-## Step-by-step install
+## Step-by-step install with a terminal
 
-You need a **desktop or laptop computer** (Windows, macOS or Linux) and a desktop browser (Chrome, Edge, Firefox, Safari). Phones and tablets are not supported. About 150 MB of disk space. No programming knowledge is needed: you will type four short commands.
+For macOS and Linux, and for Windows if you prefer it to the double-click. You need a **desktop or laptop computer** (Windows, macOS or Linux) and a desktop browser (Chrome, Edge, Firefox, Safari). Phones and tablets are not supported. About 150 MB of disk space. No programming knowledge is needed: you will type four short commands.
 
 **1. Install Node.js.** Download the **LTS** installer from <https://nodejs.org> and run it, clicking *Next* through the default options. Check it: open a terminal (Windows: press Start, type `cmd`, Enter · macOS: open *Terminal*) and type
 
@@ -68,7 +85,7 @@ When it prints `Local: http://localhost:5178/`, open that address in your browse
 4. **Design → Exploded diagram**: the site as stacked plates, 4 layers by default (ground and site, green and water, streets, buildings) and 7 more to tick (building use, public facilities, high-rise, trees, sun hours, walking, your locked massing). Drag to reorder, view from the SW or SE, orbit in 3D. *Export image* gives a **vector SVG** (one group per layer; opens in Illustrator and Rhino) or a PNG; *Add to set* puts it in the export.
 5. **Design → Proposed massing**: *Sketch massing* first: draw a boundary (click points, click the first point again to close) and add masses (box or polygon; drag to move, corner to resize, handle to rotate; set floors), on the plan or in a 3D view you can orbit freely. **Lock massing → 4 sheets** recomputes Site overview, Height, Sun hours and Density with your masses, with shadows by hour; *Compare* shows only what changed. The .3dm then includes the Proposal; *Copy link* gives an address that reopens the same site, frame and masses.
 6. **Dark mode** and **VI | EN** at the foot of the sidebar switch the whole workspace and the sheets. The first time, the app follows your computer (light or dark, language); after you switch, it remembers your choice.
-7. **A place without data**: a click outside every data pack shows the card *No data for this area yet* with the one command that builds it, see [Build data for another area](#build-data-for-another-area).
+7. **A place without data**: a click outside every data pack shows the card *No data for this area yet*. On Windows it has the button **Build this area**, for one 11 × 11 km cell or a wider square of four; on macOS and Linux it gives the one command that builds it. See [Build data for another area](#build-data-for-another-area).
 
 ![A sheet in dark mode, square frame](docs/img/sheets-dark-square-en.jpg)
 
@@ -88,24 +105,26 @@ When it prints `Local: http://localhost:5178/`, open that address in your browse
 
 ![No data for this area yet](docs/img/no-data-en.jpg)
 
-*A point outside the data: the card gives the command to build that area on your computer.*
+*A point outside the data, on Windows: the card builds that area on your computer. On macOS and Linux it gives the command instead.*
 
 ![The .3dm with a Proposal opened in Rhino 8](docs/img/rhino.jpg)
 
 *The .3dm in Rhino 8: buildings by height tier, ground, roads, green and water as surfaces, the Proposal masses on their own layer.*
 
-**Internet:** needed for `npm install`, for the background map in the site picker (OpenFreeMap) and for the fonts. Cutting the site, the diagrams, the .3dm and the AI server work offline from the data on your disk.
+**Internet:** needed for the first start or `npm install`, for building an area, for the background map in the site picker (OpenFreeMap) and for the fonts. Cutting the site, the diagrams, the .3dm and the AI server work offline from the data on your disk.
 
 ### Troubleshooting
 
 | You see | Do this |
 |---|---|
+| `Start.bat`: *This file is still inside the ZIP* | Close the window, right-click the ZIP → *Extract All…*, open `Start.bat` in the new folder. |
+| `Start.bat`: *Something could not be downloaded* | Check the internet connection, then open `Start.bat` again: finished steps are not repeated. |
 | `'node' is not recognized` / `command not found: node` | Node.js is not installed, or the terminal was open before installing: open a new terminal. |
 | `ERR_UNKNOWN_FILE_EXTENSION ".ts"`, or an error about the Node version | Node is older than 22.18: install the current LTS. |
 | `npm error enoent … package.json` | The terminal is not in the right folder: go to the folder that contains `package.json` (step 2). |
 | `Port 5178 is already in use` | The app is already running in another terminal (use that one), or close it with `Ctrl + C` there. |
 | `npm install` fails with network errors | Check the internet connection / proxy, then run it again. |
-| "No data at …" and the card *No data for this area yet* | The point is outside the data area. Pick inside the orange outline, or build that area with the command on the card ([guide](docs/build-your-area.md)). *Outside the supported area*: the app cannot build data there, so the card has no command. |
+| "No data at …" and the card *No data for this area yet* | The point is outside the data area. Pick inside the orange outline, or build that area with the button or the command on the card ([guide](docs/build-your-area.md)). *Outside the supported area*: the app cannot build data there, so the card has no button and no command. |
 | Some district buttons say "outside pack" and are greyed | Those districts are outside the sample area. |
 | The map background is blank | No internet: the background map is online. You can still type a street name and create diagrams. |
 
@@ -185,7 +204,7 @@ These apps change often: if a step differs, follow the app's own MCP documentati
 
 ## Build data for another area
 
-**Your own area, step by step: [docs/build-your-area.md](docs/build-your-area.md).** Clicking a place without data in the app shows the command; one 0.1° cell (≈ 11 × 11 km) takes about 10–15 minutes:
+**Your own area, step by step: [docs/build-your-area.md](docs/build-your-area.md).** On Windows, click a place without data in the app and press **Build this area**: no terminal, no Python to install. Everywhere, the same build is one command, and one 0.1° cell (≈ 11 × 11 km) takes about 10–15 minutes:
 
 ```
 py -3.12 pipeline/run.py --tam 108.221,16.068          # the grid cell that contains a point (longitude,latitude)

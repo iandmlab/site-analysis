@@ -4,7 +4,7 @@
 
 Chọn một khu đất ở **TP.HCM**, khung tròn hoặc vuông → nhận bộ **tấm phân tích khu đất** (nhà, chiều cao, đường, cây xanh, nắng, bóng đổ, gió, đi bộ…), tấm nào cũng ghi rõ nguồn dữ liệu và mức tin cậy, một **diagram tách lớp** xuất được SVG vector, cùng file **.3dm** khối hiện trạng mở trong Rhino. Phác khối của bạn là 4 tấm được tính lại theo khối đó. Chạy hoàn toàn **trên máy của bạn**, chỉ dùng dữ liệu mở.
 
-- **Hiện tại:** TP.HCM. Bản tải về kèm **vùng mẫu 3 × 3 km quanh chợ Bến Thành**; vùng khác bạn tự dựng bằng một lệnh, ở Việt Nam hoặc nơi khác thuộc bán cầu Bắc từ 0,1° đến 109,5° Đông, xem [docs/tu-dung-vung.md](docs/tu-dung-vung.md) (Python, khoảng 10–15 phút cho mỗi ô 11 × 11 km).
+- **Hiện tại:** TP.HCM. Bản tải về kèm **vùng mẫu 3 × 3 km quanh chợ Bến Thành**; vùng khác bạn tự dựng bằng một nút bấm trên Windows, hoặc một lệnh trên máy nào cũng được, ở Việt Nam hoặc nơi khác thuộc bán cầu Bắc từ 0,1° đến 109,5° Đông, xem [docs/tu-dung-vung.md](docs/tu-dung-vung.md) (khoảng 10–15 phút cho mỗi ô 11 × 11 km).
 - **Giao diện tiếng Việt hoặc tiếng Anh**, sáng hoặc tối, lần đầu theo máy của bạn.
 - **Dùng cho:** giai đoạn ý tưởng của thiết kế kiến trúc. **Không phải bản đồ, không phải sản phẩm đo đạc, không dùng cho hồ sơ xin phép.** Đọc [DISCLAIMER.md](DISCLAIMER.md) trước khi dùng.
 - **AI không bắt buộc.** App tự đủ: bấm chuột là ra tấm. Trợ lý AI có hỗ trợ MCP (Claude, Codex, Gemini…) có thể điều khiển cùng bộ máy bằng lời, xem [Dùng kèm AI](#dùng-kèm-ai-không-bắt-buộc).
@@ -12,6 +12,23 @@ Chọn một khu đất ở **TP.HCM**, khung tròn hoặc vuông → nhận b�
 ![Bàn làm việc: thanh bên các tấm, tấm, bảng của tấm](docs/img/sheets-vi.jpg)
 
 Làm tại I&M lab.
+
+## Mở trên Windows: bấm đúp là chạy
+
+Cho Windows 10 hoặc 11 (64-bit), máy bàn hoặc laptop. Không phải cài gì trước, không gõ lệnh, không cần quyền quản trị.
+
+1. Trên trang GitHub bấm **Code → Download ZIP**.
+2. Chuột phải file ZIP → **Extract All…** Mở ZIP mà không giải nén thì không chạy được. Để thư mục ở chỗ đường dẫn ngắn, như *Downloads* hoặc `C:\site-analysis`: Windows không đọc được đường dẫn quá dài, và `Start.bat` sẽ báo nếu thư mục nằm quá sâu.
+3. Mở thư mục vừa giải nén, bấm đúp **`Start.bat`** (Windows có thể chỉ hiện tên *Start*). Lần đầu file này tải Node.js và thư viện của app, khoảng một đến hai phút nếu mạng nhanh; các lần sau vài giây là lên. Trình duyệt tự mở.
+
+**Giữ cửa sổ đen mở** trong lúc dùng app; đóng nó là tắt app. Lần sau chỉ cần bấm đúp.
+
+**Windows có thể cảnh báo về `Start.bat`**, vì đây là tệp lệnh tải từ Internet và không có chữ ký số. Chữ hiện ra tuỳ phiên bản Windows:
+- *Windows protected your PC*: bấm **More info**, rồi **Run anyway**.
+- *Open File - Security Warning* (không xác minh được nhà phát hành): bấm **Run**.
+- Không có cách nào cho chạy (một số máy cơ quan, hoặc Smart App Control của Windows 11): dùng [cách gõ lệnh](#cài-đặt-từng-bước-bằng-cửa-sổ-lệnh) bên dưới.
+
+Muốn xem trước file làm gì: chuột phải → *Edit*. Node.js nằm trong `runtime`, thư viện nằm trong `node_modules`, đều ở trong thư mục app (khoảng 250 MB, thêm khoảng 500 MB cho Python khi bạn [dựng một vùng](#dựng-dữ-liệu-cho-vùng-khác)). Muốn gỡ thì xoá thư mục; npm và DuckDB còn để lại bộ nhớ đệm tải về trong hồ sơ người dùng.
 
 ## Chạy nhanh (nếu bạn đã quen Git và Node)
 
@@ -22,9 +39,9 @@ npm install
 npm run dev          # → mở http://localhost:5178
 ```
 
-## Cài đặt từng bước
+## Cài đặt từng bước bằng cửa sổ lệnh
 
-Cần **máy tính bàn / laptop** (Windows, macOS hoặc Linux) và trình duyệt máy tính (Chrome, Edge, Firefox, Safari). **Không hỗ trợ điện thoại / máy tính bảng.** Khoảng 150 MB ổ đĩa. Không cần biết lập trình: bạn chỉ gõ 4 lệnh ngắn.
+Cho macOS, Linux, và cho Windows nếu bạn thích cách này hơn bấm đúp. Cần **máy tính bàn / laptop** (Windows, macOS hoặc Linux) và trình duyệt máy tính (Chrome, Edge, Firefox, Safari). **Không hỗ trợ điện thoại / máy tính bảng.** Khoảng 150 MB ổ đĩa. Không cần biết lập trình: bạn chỉ gõ 4 lệnh ngắn.
 
 **1. Cài Node.js.** Tải bản **LTS** ở <https://nodejs.org>, chạy file cài, bấm *Next* với các lựa chọn mặc định. Kiểm tra: mở cửa sổ lệnh (Windows: bấm Start, gõ `cmd`, Enter · macOS: mở *Terminal*) rồi gõ
 
@@ -68,7 +85,7 @@ Khi hiện `Local: http://localhost:5178/` thì tự mở địa chỉ đó tron
 4. **Thiết kế → Diagram tách lớp:** khu đất thành các tấm xếp chồng, 4 lớp mặc định (nền và vị trí khu đất, cây xanh và mặt nước, mạng lưới đường, công trình) và 7 lớp tích thêm (công năng nhà, công trình công cộng, cao tầng, cây, giờ nắng, đi bộ, khối đã chốt). Kéo để đổi thứ tự, nhìn hướng Tây Nam / Đông Nam, xoay 3D. *Xuất ảnh* ra **SVG vector** (mỗi lớp một nhóm; mở được trong Illustrator và Rhino) hoặc PNG; *Vào bộ tấm* để đưa vào lần xuất.
 5. **Thiết kế → Khối đề xuất:** *Phác khối* trước: vẽ ranh (bấm các đỉnh, bấm lại đỉnh đầu để khép) và thêm khối (hộp / đa giác; kéo để dời, kéo góc để đổi cỡ, kéo nút xoay; nhập số tầng), trên mặt bằng hoặc trong khung 3D xoay tự do. **Chốt khối → 4 tấm** tính lại Tổng quan, Chiều cao, Giờ nắng, Mật độ có khối của bạn, kèm bóng đổ theo giờ; *So sánh* chỉ hiện phần thay đổi. Sau khi chốt, .3dm kèm cả Đề xuất; *Chép link* cho đường link mở lại đúng khu đất, khung và khối.
 6. **Chế độ tối** và **VI | EN** ở chân thanh bên đổi cả bàn làm việc lẫn chữ trên tấm. Lần đầu app theo máy của bạn (sáng / tối, ngôn ngữ); đổi rồi thì app nhớ lựa chọn.
-7. **Chỗ chưa có dữ liệu:** bấm ra ngoài mọi gói dữ liệu sẽ hiện thẻ *Khu này chưa có dữ liệu* kèm đúng một lệnh để dựng khu đó, xem [Dựng dữ liệu cho vùng khác](#dựng-dữ-liệu-cho-vùng-khác).
+7. **Chỗ chưa có dữ liệu:** bấm ra ngoài mọi gói dữ liệu sẽ hiện thẻ *Khu này chưa có dữ liệu*. Trên Windows thẻ có nút **Dựng khu này**, cho một ô 11 × 11 km hoặc vùng rộng hơn gồm bốn ô; trên macOS và Linux thẻ đưa đúng một lệnh để dựng. Xem [Dựng dữ liệu cho vùng khác](#dựng-dữ-liệu-cho-vùng-khác).
 
 ![Một tấm ở chế độ tối, khung Vuông](docs/img/sheets-dark-square-vi.jpg)
 
@@ -88,24 +105,26 @@ Khi hiện `Local: http://localhost:5178/` thì tự mở địa chỉ đó tron
 
 ![Khu này chưa có dữ liệu](docs/img/no-data-vi.jpg)
 
-*Điểm ngoài vùng dữ liệu: thẻ ghi lệnh để tự dựng khu đó trên máy bạn.*
+*Điểm ngoài vùng dữ liệu, trên Windows: thẻ dựng khu đó ngay trên máy bạn. Trên macOS và Linux thẻ đưa lệnh.*
 
 ![File .3dm có Đề xuất mở trong Rhino 8](docs/img/rhino.jpg)
 
 *File .3dm trong Rhino 8: nhà theo bậc chiều cao; nền, đường, cây xanh, mặt nước là mặt phẳng; khối Đề xuất ở layer riêng.*
 
-**Mạng internet:** cần cho `npm install`, cho nền bản đồ lúc chọn khu đất (OpenFreeMap) và phông chữ. Cắt khu đất, vẽ tấm, xuất .3dm và phần AI chạy không cần mạng, đọc dữ liệu trên máy.
+**Mạng internet:** cần cho lần mở đầu tiên hoặc `npm install`, cho lúc dựng vùng, cho nền bản đồ lúc chọn khu đất (OpenFreeMap) và phông chữ. Cắt khu đất, vẽ tấm, xuất .3dm và phần AI chạy không cần mạng, đọc dữ liệu trên máy.
 
 ### Gặp lỗi
 
 | Thấy | Làm |
 |---|---|
+| `Start.bat`: *This file is still inside the ZIP* | Đóng cửa sổ, chuột phải file ZIP → *Extract All…*, mở `Start.bat` trong thư mục mới. |
+| `Start.bat`: *Something could not be downloaded* | Kiểm tra mạng rồi mở lại `Start.bat`: bước nào xong rồi thì không làm lại. |
 | `'node' is not recognized` / `command not found: node` | Chưa cài Node.js, hoặc cửa sổ lệnh mở từ trước khi cài: mở cửa sổ mới. |
 | `ERR_UNKNOWN_FILE_EXTENSION ".ts"`, hoặc lỗi nói về phiên bản Node | Node cũ hơn 22.18: cài bản LTS hiện tại. |
 | `npm error enoent … package.json` | Cửa sổ lệnh chưa ở đúng thư mục: vào thư mục có file `package.json` (bước 2). |
 | `Port 5178 is already in use` | App đang chạy ở cửa sổ lệnh khác (dùng cửa sổ đó), hoặc tắt nó bằng `Ctrl + C`. |
 | `npm install` lỗi mạng | Kiểm tra mạng / proxy rồi chạy lại. |
-| "Chưa có dữ liệu tại …" và thẻ *Khu này chưa có dữ liệu* | Điểm nằm ngoài vùng có dữ liệu: chọn trong viền cam, hoặc tự dựng khu đó bằng lệnh trên thẻ ([hướng dẫn](docs/tu-dung-vung.md)). Thẻ *Ngoài vùng hỗ trợ*: app không dựng được dữ liệu ở đó nên không có lệnh. |
+| "Chưa có dữ liệu tại …" và thẻ *Khu này chưa có dữ liệu* | Điểm nằm ngoài vùng có dữ liệu: chọn trong viền cam, hoặc tự dựng khu đó bằng nút hoặc lệnh trên thẻ ([hướng dẫn](docs/tu-dung-vung.md)). Thẻ *Ngoài vùng hỗ trợ*: app không dựng được dữ liệu ở đó nên thẻ không có nút, không có lệnh. |
 | Nút khu vực ghi "ngoài gói", bị mờ | Khu đó nằm ngoài vùng mẫu. |
 | Nền bản đồ trắng | Mất mạng: nền bản đồ lấy online. Vẫn gõ tên đường và tạo tấm được. |
 
@@ -185,7 +204,7 @@ Các app này đổi giao diện thường xuyên: nếu bước nào khác đi,
 
 ## Dựng dữ liệu cho vùng khác
 
-**Tự dựng khu của bạn, từng bước: [docs/tu-dung-vung.md](docs/tu-dung-vung.md).** Bấm vào chỗ chưa có dữ liệu trong app sẽ ra lệnh; một ô 0,1° (≈ 11 × 11 km) mất khoảng 10–15 phút:
+**Tự dựng khu của bạn, từng bước: [docs/tu-dung-vung.md](docs/tu-dung-vung.md).** Trên Windows, bấm vào chỗ chưa có dữ liệu trong app rồi bấm **Dựng khu này**: không cửa sổ lệnh, không phải cài Python. Máy nào cũng dựng được bằng một lệnh; một ô 0,1° (≈ 11 × 11 km) mất khoảng 10–15 phút:
 
 ```
 py -3.12 pipeline/run.py --tam 108.221,16.068          # ô lưới chứa điểm (kinh độ,vĩ độ)

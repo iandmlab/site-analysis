@@ -2,7 +2,24 @@
 
 *Tiếng Việt: [tu-dung-vung.md](tu-dung-vung.md)*
 
-The app ships with data for central Ho Chi Minh City only. When you click a place that has no data, the app shows the card **No data for this area yet** with the command that builds it. This page explains that command. Everything runs on your own computer from open data; nothing is uploaded.
+The app ships with data for central Ho Chi Minh City only. When you click a place that has no data, the app shows the card **No data for this area yet**. On Windows the card has a button that builds the area; on macOS and Linux it gives the command. Both do the same work. Everything runs on your own computer from open data; nothing is uploaded.
+
+## On Windows: the button
+
+1. Click the place on the map (or *＋ Add another area*, then move the map there).
+2. Choose the size:
+   - **11 × 11 km**: the cell of a fixed grid that contains your point. About 10–15 minutes, about 1.5 GB to download.
+   - **Wider, 22 × 22 km**: that cell and its neighbours to the east, north and north-east. About 30–40 minutes, 1 to 2 GB to download.
+3. Press **Build this area**. The card shows the step, the percentage and the time; with the wider square the percentage can stand still for about ten minutes in the fourth step. You can keep using the app meanwhile, but keep the start window open.
+4. The area opens by itself when it is ready. If the build stops (no internet, window closed), start the app again if needed, click the same place, choose the same size and press the button again: what is already downloaded is kept.
+
+The first build also downloads Python 3.12 and its libraries into `runtime\python` inside the app folder (about 150 MB to download, 500 MB on disk, one to two minutes). Nothing is installed on the system, and a Python you already have is not touched. One area is built at a time. The full log is in `out\build.log`.
+
+**Which size?** Cells do not follow your site, so check where it falls. The wider square helps when the site is near the **east or north** edge of its cell, and when a large river or park runs across the edge: a shape is kept in the cell that holds the middle of its extent, so it can be missing from the cell next to it (one cell around Wat Arun in Bangkok has no Chao Phraya; the wider square has it). It does not help near the **west or south** edge: use the command with `--o 0.3` there. In Vietnam, only the part inside the point's province is built.
+
+If you built the single cell first and then the wider square, delete the folder of the single cell in `data\packs\`: where areas overlap, the app opens the smallest one.
+
+The rest of this page is for the command: macOS, Linux, or Windows if you prefer a terminal.
 
 ## 1. Install (once)
 
@@ -15,11 +32,13 @@ You already have the app (Node.js; Git is optional, see the [README](../README.m
 py -3.12 -m pip install -r pipeline/requirements.txt
 ```
 
+The file lists exact versions, the ones a full build was run with. If you already use those libraries in other work with Python 3.12, install into a [virtual environment](https://docs.python.org/3.12/library/venv.html) instead.
+
 On macOS / Linux use `python3.12` instead of `py -3.12` everywhere on this page.
 
 ## 2. Build
 
-Pick one of these and run it in that terminal, in the app folder. In the app, *＋ Add another area* on the pick card (or a click outside every area) shows the `--tam` command for the map centre (or the clicked point), ready to copy. The map covers the whole world; where the app cannot build data, the card says so and shows no command.
+Pick one of these and run it in that terminal, in the app folder. In the app, *＋ Add another area* on the pick card (or a click outside every area) shows the `--tam` command for the map centre (or the clicked point), ready to copy (on Windows it shows the button instead). The map covers the whole world; where the app cannot build data, the card says so and shows neither.
 
 ```
 py -3.12 pipeline/run.py --tam 108.221,16.068          # the 0.1° grid cell (≈ 11 × 11 km) that contains a point: longitude,latitude
@@ -28,7 +47,7 @@ py -3.12 pipeline/run.py --tinh "Đà Nẵng" --o 0.2      # 2 × 2 cells (≈ 2
 py -3.12 pipeline/run.py --tinh "Đà Nẵng"              # the whole province (large: hours and gigabytes)
 ```
 
-- `--tam` is what the app card gives you: the point you clicked. The province is found from the point.
+- `--tam` takes the point you clicked, as longitude,latitude; the app card gives it to you on macOS and Linux. The province is found from the point.
 - **Outside Vietnam** only `--tam` works, for points on land in the northern hemisphere from 0.1° E to 109.5° E: `--tam 100.489,13.744` builds the cell in Bangkok that contains Wat Arun, as `data/packs/th/v2026.Q4-e1004n137`. The whole square is built, not cut to a border.
 - `--tinh` takes a province or city name with or without accents ("Da Nang", "Thành phố Đà Nẵng"). Names follow the 2025 reorganisation (34 provinces). A wrong name prints the full list.
 - `--o` is the size of the square in degrees, a multiple of 0.1.
@@ -62,6 +81,8 @@ One 0.1° cell in Da Nang (`--tam 108.25,15.95`, 6 Dec 2026, 16 threads, fibre c
 | **Total** | **≈ 10–11 min** (9 min 10 s measured with one raster tile already on disk) | work files 45 MB |
 
 The cell had 116,474 buildings: confidence A (measured height) 15, B (estimated) 66,200, C 50,259. Opening a 400 m site of this pack in the app downloads ≈ 11 MB and cuts in ≈ 1.3 s.
+
+The button, first build on a clean folder, same computer, 26 Dec 2026: one cell in Hue 14 min 46 s (148,793 buildings, pack 35 MB); the wider square around Wat Arun in Bangkok 28 min 19 s (801,543 buildings, 0.7 GB of rasters, pack 176 MB). The same square took 35 and 39 minutes in earlier runs. A slower computer or connection takes longer.
 
 A second cell close by is faster: the raster tiles (canopy height covers ≈ 78 km, terrain 1°) are shared and kept in `data/work/src/`.
 

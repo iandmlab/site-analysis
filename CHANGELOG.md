@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+On Windows the app now starts with a double-click and builds a new area with a button: no Node.js or Python to install, no commands to type. The terminal way stays the same on Windows, macOS and Linux. Packs and sheets are unchanged; no area needs rebuilding.
+
+- **`Start.bat` (Windows 10 / 11, 64-bit):** downloads Node.js 24 (checksum verified) and the app's libraries into the app folder the first time, then opens the app in the browser. No administrator rights. It says so when it is opened inside the ZIP or when the folder is too deep for Windows.
+- **Build this area:** on Windows the card *No data for this area yet* has a button that runs the pipeline and shows the step, percentage and time. The first build downloads Python 3.12 (checksum verified) into the app folder. A stopped build continues when the button is pressed again. Only the app itself, on the same computer, can start a build. On macOS and Linux the card keeps the command.
+- **A wider area:** beside the button, 22 × 22 km (four cells) instead of 11 × 11 km, for a site near the east or north edge of its cell or next to a large river or park.
+- **Exact library versions** in `pipeline/requirements.txt`, the set a full build ran with. Before, a new release of a library could stop a fresh install.
+
 ## v0.3.0 — 2026-12-26
 
 You can now build an area outside Vietnam with the same one command, and the site picker map shows the whole world. Packs and sheets for areas in Vietnam, and the shipped Ben Thanh sample, are unchanged.
