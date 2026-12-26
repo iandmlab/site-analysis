@@ -1,2 +1,3 @@
 tests/golden/*.svg -text
 data/packs/** -text
+*.bat text eol=crlf

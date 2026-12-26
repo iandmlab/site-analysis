@@ -126,6 +126,24 @@ body:not([data-st="chon"]) #nd { display: none; }
 .nd-cp { font-size: 12px; font-weight: 600; color: var(--acc-ink); flex: none; }
 .nd a { display: inline-block; margin-top: 12px; color: var(--acc-ink); font-size: 13px; font-weight: 600; text-decoration: none; }
 
+/* "Build this area" (scripts/build-area.ts) */
+#nb { margin-top: 14px; }
+#nb-go { text-align: center; }
+#nb-size { margin: 0; }
+#nb-what { font-size: 12.5px; line-height: 1.5; margin: 8px 0 14px; }
+#nb-size .seg2 button { padding: 5px 10px; }
+.nb-bar { height: 6px; border-radius: 3px; background: var(--gl-on); overflow: hidden; }
+.nb-bar i { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--acc); transition: width .6s; }
+.nb-m { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11.5px; color: var(--gl-mut); }
+.nb-st { list-style: none; margin: 12px 0 0; padding: 0; font-size: 13px; line-height: 1.5; color: var(--gl-mut); }
+.nb-st li { display: flex; gap: 8px; padding: 2px 0; }
+.nb-st li::before { content: "○"; width: 14px; flex: none; text-align: center; }
+.nb-st li.ok::before { content: "✓"; }
+.nb-st li.on { color: var(--gl-ink); font-weight: 600; }
+.nb-st li.on::before { content: "●"; color: var(--acc); }
+.nb-st .mono { margin-left: auto; font-size: 11.5px; font-weight: 400; color: var(--gl-mut); }
+.nb-st li + li { margin-top: 0; }
+
 /* ---------- sidebar ---------- */
 .sb { left: var(--m); top: var(--m); bottom: var(--m); width: var(--sbw); padding: 16px 12px; display: flex; flex-direction: column; }
 .sb .hd { display: flex; align-items: center; gap: 10px; padding: 0 4px 16px; }

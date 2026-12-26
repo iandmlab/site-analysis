@@ -2,7 +2,24 @@
 
 *English: [build-your-area.md](build-your-area.md)*
 
-App đi kèm dữ liệu khu trung tâm TP.HCM. Bấm vào chỗ chưa có dữ liệu, app hiện thẻ **Khu này chưa có dữ liệu** kèm lệnh để dựng. Trang này giải thích lệnh đó. Mọi thứ chạy trên máy bạn, từ dữ liệu mở; không gửi gì lên mạng.
+App đi kèm dữ liệu khu trung tâm TP.HCM. Bấm vào chỗ chưa có dữ liệu, app hiện thẻ **Khu này chưa có dữ liệu**. Trên Windows thẻ có nút dựng khu đó; trên macOS và Linux thẻ đưa lệnh. Hai cách làm cùng một việc. Mọi thứ chạy trên máy bạn, từ dữ liệu mở; không gửi gì lên mạng.
+
+## Trên Windows: nút bấm
+
+1. Bấm vào chỗ cần dựng trên bản đồ (hoặc *＋ Thêm vùng khác* rồi dời bản đồ tới đó).
+2. Chọn cỡ vùng:
+   - **11 × 11 km**: ô của lưới cố định chứa điểm của bạn. Khoảng 10–15 phút, tải khoảng 1,5 GB.
+   - **Rộng hơn, 22 × 22 km**: ô đó và các ô kề phía đông, phía bắc, đông bắc. Khoảng 30–40 phút, tải 1 đến 2 GB.
+3. Bấm **Dựng khu này**. Thẻ hiện bước đang làm, phần trăm và thời gian; với vùng rộng, phần trăm có thể đứng yên khoảng mười phút ở bước thứ tư. Trong lúc đó vẫn dùng app được, nhưng giữ cửa sổ khởi động mở.
+4. Dựng xong thì vùng tự mở. Nếu dừng giữa chừng (mất mạng, đóng cửa sổ), mở lại app nếu cần, bấm đúng chỗ cũ, chọn đúng cỡ cũ rồi bấm nút lần nữa: phần đã tải vẫn giữ.
+
+Lần dựng đầu còn tải Python 3.12 và thư viện vào `runtime\python` trong thư mục app (tải khoảng 150 MB, chiếm 500 MB, một đến hai phút). Không cài gì vào hệ thống, không đụng tới Python máy bạn đã có. Mỗi lúc chỉ dựng một vùng. Log đầy đủ ở `out\build.log`.
+
+**Chọn cỡ nào?** Ô không chạy theo khu đất của bạn, nên hãy xem khu đất rơi vào đâu trong ô. Vùng rộng hơn có ích khi khu đất gần mép **đông hoặc bắc** của ô, và khi có sông hay công viên lớn vắt qua mép: mỗi hình được xếp vào ô chứa điểm giữa của khung bao hình đó, nên ô bên cạnh có thể thiếu (một ô quanh Wat Arun ở Bangkok không có sông Chao Phraya; vùng rộng hơn thì có). Gần mép **tây hoặc nam** thì vùng rộng hơn không giúp được: dùng lệnh với `--o 0.3`. Ở Việt Nam, chỉ phần nằm trong tỉnh của điểm được dựng.
+
+Đã dựng ô đơn rồi mới dựng vùng rộng thì xoá thư mục của ô đơn trong `data\packs\`: chỗ các vùng chồng nhau, app mở vùng nhỏ nhất.
+
+Phần còn lại của trang này nói về lệnh: cho macOS, Linux, hoặc Windows nếu bạn thích dùng cửa sổ lệnh.
 
 ## 1. Cài đặt (một lần)
 
@@ -15,11 +32,13 @@ Bạn đã có app (Node.js; Git không bắt buộc, xem [README](../README.vi.
 py -3.12 -m pip install -r pipeline/requirements.txt
 ```
 
+File này ghi đúng phiên bản từng thư viện, là bộ đã chạy trọn một lần dựng. Nếu bạn đang dùng các thư viện đó cho việc khác với Python 3.12 thì cài vào một [môi trường ảo](https://docs.python.org/3.12/library/venv.html).
+
 macOS / Linux: thay `py -3.12` bằng `python3.12` ở mọi lệnh trong trang này.
 
 ## 2. Dựng
 
-Chọn một trong các lệnh sau, chạy trong cửa sổ lệnh đó, ở thư mục app. Trong app, nút *＋ Thêm vùng khác* ở thẻ chọn khu (hoặc bấm ra ngoài mọi vùng) hiện sẵn lệnh `--tam` cho tâm bản đồ (hoặc điểm vừa bấm) để chép. Bản đồ hiện cả thế giới; chỗ app không dựng được dữ liệu thì thẻ báo vậy và không có lệnh.
+Chọn một trong các lệnh sau, chạy trong cửa sổ lệnh đó, ở thư mục app. Trong app, nút *＋ Thêm vùng khác* ở thẻ chọn khu (hoặc bấm ra ngoài mọi vùng) hiện sẵn lệnh `--tam` cho tâm bản đồ (hoặc điểm vừa bấm) để chép (trên Windows thì hiện nút thay cho lệnh). Bản đồ hiện cả thế giới; chỗ app không dựng được dữ liệu thì thẻ báo vậy, không có nút và không có lệnh.
 
 ```
 py -3.12 pipeline/run.py --tam 108.221,16.068          # ô lưới 0,1° (≈ 11 × 11 km) chứa điểm: kinh độ,vĩ độ
@@ -28,7 +47,7 @@ py -3.12 pipeline/run.py --tinh "Đà Nẵng" --o 0.2      # 2 × 2 ô (≈ 22 �
 py -3.12 pipeline/run.py --tinh "Đà Nẵng"              # cả tỉnh (lớn: nhiều giờ, nhiều GB)
 ```
 
-- `--tam` là lệnh thẻ trong app đưa cho bạn: điểm bạn vừa bấm. Tỉnh được tìm theo điểm.
+- `--tam` nhận điểm bạn vừa bấm, dạng kinh độ,vĩ độ; trên macOS và Linux thẻ trong app đưa sẵn. Tỉnh được tìm theo điểm.
 - **Ngoài Việt Nam** chỉ dùng được `--tam`, với điểm trên đất liền ở bán cầu Bắc, từ 0,1° đến 109,5° Đông: `--tam 100.489,13.744` dựng ô ở Bangkok chứa Wat Arun, thành gói `data/packs/th/v2026.Q4-e1004n137`. Cả ô vuông được dựng, không cắt theo ranh nào.
 - `--tinh` nhận tên tỉnh, thành phố có dấu hay không dấu ("Da Nang", "Thành phố Đà Nẵng"), theo sắp xếp hành chính 2025 (34 tỉnh). Gõ sai tên thì lệnh in danh sách đầy đủ.
 - `--o` là cạnh ô vuông tính bằng độ, bội của 0,1.
@@ -62,6 +81,8 @@ Một ô 0,1° ở Đà Nẵng (`--tam 108.25,15.95`, 06.12.2026, 16 luồng, c�
 | **Tổng** | **≈ 10–11 phút** (đo được 9 phút 10 giây khi đã có sẵn một ô raster) | file trung gian 45 MB |
 
 Ô có 116.474 nhà: mức tin A (chiều cao đo) 15, B (ước) 66.200, C 50.259. Mở một khu đất 400 m của gói này trong app tải ≈ 11 MB, cắt ≈ 1,3 s.
+
+Bằng nút bấm, lần dựng đầu trong thư mục mới, cùng máy, 26.12.2026: một ô ở Huế 14 phút 46 giây (148.793 nhà, gói 35 MB); vùng rộng hơn quanh Wat Arun ở Bangkok 28 phút 19 giây (801.543 nhà, 0,7 GB raster, gói 176 MB). Cũng vùng đó các lần trước mất 35 và 39 phút. Máy hoặc mạng chậm hơn thì lâu hơn.
 
 Ô thứ hai ở gần nhanh hơn: ô raster (chiều cao tán phủ ≈ 78 km, địa hình 1°) dùng chung, giữ ở `data/work/src/`.
 
