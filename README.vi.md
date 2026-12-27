@@ -9,6 +9,10 @@ Chọn một khu đất ở **TP.HCM**, khung tròn hoặc vuông → nhận b�
 - **Dùng cho:** giai đoạn ý tưởng của thiết kế kiến trúc. **Không phải bản đồ, không phải sản phẩm đo đạc, không dùng cho hồ sơ xin phép.** Đọc [DISCLAIMER.md](DISCLAIMER.md) trước khi dùng.
 - **AI không bắt buộc.** App tự đủ: bấm chuột là ra tấm. Trợ lý AI có hỗ trợ MCP (Claude, Codex, Gemini…) có thể điều khiển cùng bộ máy bằng lời, xem [Dùng kèm AI](#dùng-kèm-ai-không-bắt-buộc).
 
+**Xem trong một phút** (không tiếng): tải về, bấm một nút, ra 18 tấm cho một khu đất ở Bangkok. Lần dựng này mất 24 phút trên máy của lab, trên hình tua nhanh.
+
+<!-- video: the GitHub attachment address goes on this line, alone, before merging -->
+
 ![Bàn làm việc: thanh bên các tấm, tấm, bảng của tấm](docs/img/sheets-vi.jpg)
 
 Làm tại I&M lab.
