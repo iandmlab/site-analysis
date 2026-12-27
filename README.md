@@ -9,6 +9,10 @@ Pick a site in **Ho Chi Minh City**, as a circle or a square → get a set of **
 - **For:** the concept stage of architectural design. **Not a map, not a survey, not for permits.** Read [DISCLAIMER.md](DISCLAIMER.md) before use.
 - **AI is optional.** The app is complete on its own: you click, it draws. An AI assistant that supports MCP (Claude, Codex, Gemini…) can drive the same engine by chat, see [Use with AI](#use-with-ai-optional).
 
+**Watch it in one minute** (no sound): download, one button, 18 sheets for a site in Bangkok. The build took 24 minutes on our computer and is shown fast-forward.
+
+https://github.com/user-attachments/assets/e22872fc-8d42-4afc-955e-bd135e079c13
+
 ![The workspace: sidebar of sheets, the sheet, its panel](docs/img/sheets-en.jpg)
 
 Made at I&M lab.
