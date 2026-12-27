@@ -11,7 +11,7 @@ Chọn một khu đất ở **TP.HCM**, khung tròn hoặc vuông → nhận b�
 
 **Xem trong một phút** (không tiếng): tải về, bấm một nút, ra 18 tấm cho một khu đất ở Bangkok. Lần dựng này mất 24 phút trên máy của lab, trên hình tua nhanh.
 
-<!-- video: the GitHub attachment address goes on this line, alone, before merging -->
+https://github.com/user-attachments/assets/e22872fc-8d42-4afc-955e-bd135e079c13
 
 ![Bàn làm việc: thanh bên các tấm, tấm, bảng của tấm](docs/img/sheets-vi.jpg)
 

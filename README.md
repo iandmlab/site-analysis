@@ -11,7 +11,7 @@ Pick a site in **Ho Chi Minh City**, as a circle or a square → get a set of **
 
 **Watch it in one minute** (no sound): download, one button, 18 sheets for a site in Bangkok. The build took 24 minutes on our computer and is shown fast-forward.
 
-<!-- video: the GitHub attachment address goes on this line, alone, before merging -->
+https://github.com/user-attachments/assets/e22872fc-8d42-4afc-955e-bd135e079c13
 
 ![The workspace: sidebar of sheets, the sheet, its panel](docs/img/sheets-en.jpg)
 
